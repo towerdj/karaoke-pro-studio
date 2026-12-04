@@ -1,3 +1,4 @@
+# Rebuild trigger: complete Kanta Pro Studio source package verified
 name: Test macOS build
 
 on:
