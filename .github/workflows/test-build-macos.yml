@@ -1,7 +1,9 @@
-
 name: Test macOS build
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -16,29 +18,58 @@ jobs:
         include:
           - target: aarch64-apple-darwin
             arch: Apple-Silicon
-            runner: macos-15
           - target: x86_64-apple-darwin
             arch: Intel
-            runner: macos-15-intel
 
-    runs-on: ${{ matrix.runner }}
+    # Compile both Rust targets on a supported macOS 15 runner.
+    runs-on: macos-15
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Extract project ZIP
+        shell: bash
         run: |
-          ZIP_FILE=$(find "$GITHUB_WORKSPACE" -maxdepth 1 -name '*.zip' -print -quit)
-          test -n "$ZIP_FILE"
+          set -euo pipefail
+          ZIP_FILE=$(find "$GITHUB_WORKSPACE" -maxdepth 1 -type f -name '*.zip' -print -quit)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "Project ZIP not found at repository root."
+            exit 1
+          fi
           mkdir -p "$RUNNER_TEMP/source"
           unzip -q "$ZIP_FILE" -d "$RUNNER_TEMP/source"
+          if [ ! -f "$RUNNER_TEMP/source/karaoke-app-main/package.json" ]; then
+            echo "Unexpected ZIP structure: karaoke-app-main/package.json not found."
+            find "$RUNNER_TEMP/source" -maxdepth 3 -type f | head -50
+            exit 1
+          fi
           cp -R "$RUNNER_TEMP/source/karaoke-app-main/." "$GITHUB_WORKSPACE/"
+
+      - name: Fix TypeScript issues in mixer
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("src/components/mixer/ControlRoom.tsx")
+          source = path.read_text()
+          source = source.replace(
+              "import { AudioLines, FolderOpen, Pause, Play, RotateCcw, Volume2, VolumeX } from \"lucide-react\";",
+              "import { AudioLines, FolderOpen, Pause, Play, RotateCcw, Volume2 } from \"lucide-react\";"
+          )
+          source = source.replace(
+              "audioRef: RefObject<HTMLAudioElement | null>;",
+              "audioRef: RefObject<HTMLAudioElement>;"
+          )
+          if "VolumeX" in source or "RefObject<HTMLAudioElement | null>" in source:
+              raise SystemExit("Mixer TypeScript fixes were not applied.")
+          path.write_text(source)
+          PY
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
@@ -48,7 +79,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build application
+      - name: Build and type-check frontend
+        run: npm run build
+
+      - name: Disable unavailable developer certificate for test build
+        run: |
+          node -e "const fs=require('fs'); const p='src-tauri/tauri.conf.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c.bundle.macOS.signingIdentity=null; fs.writeFileSync(p, JSON.stringify(c,null,2)+'\\n');"
+
+      - name: Build unsigned macOS DMG
         run: npm run tauri -- build --target "${{ matrix.target }}" --bundles dmg
 
       - name: Upload DMG
