@@ -1,10 +1,11 @@
-# Rebuild trigger: complete Kanta Pro Studio source package verified
+# Rebuild trigger: Kanta Pro Studio v0.11.0 feature branch
 name: Test macOS build
 
 on:
   push:
     branches:
       - main
+      - feature/kanta-pro-studio-0.11.0
   workflow_dispatch:
 
 permissions:
@@ -45,6 +46,9 @@ jobs:
             exit 1
           fi
           cp -R "$PROJECT_DIR/." "$GITHUB_WORKSPACE/"
+          if [ -d "$GITHUB_WORKSPACE/overrides" ]; then
+            cp -R "$GITHUB_WORKSPACE/overrides/." "$GITHUB_WORKSPACE/"
+          fi
 
       - name: Fix TypeScript issues in mixer
         run: |
