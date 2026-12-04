@@ -20,24 +20,19 @@ jobs:
             arch: Apple-Silicon
           - target: x86_64-apple-darwin
             arch: Intel
-
-    # Compile both Rust targets on a supported macOS 15 runner.
     runs-on: macos-15
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract project ZIP
+      - name: Extract professional project ZIP
         shell: bash
         run: |
           set -euo pipefail
-          ZIP_FILE="$GITHUB_WORKSPACE/Kanta-Pro-Studio-Build-Ready.zip"
+          ZIP_FILE="$GITHUB_WORKSPACE/Kanta-Pro-Studio-Professional-Update.zip"
           if [ ! -f "$ZIP_FILE" ]; then
-            ZIP_FILE=$(find "$GITHUB_WORKSPACE" -maxdepth 1 -type f -name '*.zip' -print -quit)
-          fi
-          if [ -z "$ZIP_FILE" ] || [ ! -f "$ZIP_FILE" ]; then
-            echo "Kanta-Pro-Studio-Build-Ready.zip not found at repository root."
+            echo "Kanta-Pro-Studio-Professional-Update.zip not found at repository root."
             exit 1
           fi
           mkdir -p "$RUNNER_TEMP/source"
@@ -49,6 +44,7 @@ jobs:
             exit 1
           fi
           cp -R "$PROJECT_DIR/." "$GITHUB_WORKSPACE/"
+
       - name: Fix TypeScript issues in mixer
         run: |
           python3 - <<'PY'
@@ -95,7 +91,7 @@ jobs:
       - name: Upload DMG
         uses: actions/upload-artifact@v4
         with:
-          name: Karaoke-Pro-Studio-${{ matrix.arch }}
+          name: Kanta-Pro-Studio-${{ matrix.arch }}
           path: src-tauri/target/${{ matrix.target }}/release/bundle/dmg/*.dmg
           if-no-files-found: error
           retention-days: 14
