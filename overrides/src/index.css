@@ -25,7 +25,7 @@ button,input,select,textarea{font:inherit}
 .kanta-status-chip svg{color:#62cfa3}
 .kanta-version-tag{border:1px solid #3b414b;border-radius:5px;padding:5px 8px;color:#c0c6ce;font-size:9px;font-weight:800}
 .kanta-shell-content{padding:14px 16px 12px!important;min-height:0;overflow:hidden}
-.kanta-workspace{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px!important;height:100%;min-height:0}
+.kanta-workspace{grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr)!important;gap:10px!important;height:100%;min-height:0}
 .kanta-main-column,.kanta-side-column{min-width:0;min-height:0;gap:12px!important}
 .kanta-main-column{display:flex;flex-direction:column}
 .kanta-side-column{display:flex;flex-direction:column}
@@ -64,5 +64,32 @@ button,input,select,textarea{font:inherit}
 .kanta-statusbar b{color:#aeb8c4;font-weight:900}
 .kanta-statusbar .kanta-status-indicator{width:6px;height:6px}
 .kanta-statusbar-version{margin-left:auto;color:#5f6975}
-@media(max-width:1100px){.kanta-topbar-center{display:none}.kanta-workspace{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1100px){.kanta-topbar-center{display:none}.kanta-workspace{grid-template-columns:minmax(0,1.35fr) minmax(290px,1fr)!important}}
 @media(max-width:850px){.kanta-topbar{padding:0 12px}.kanta-topbar-right{min-width:0}.kanta-status-chip,.kanta-statusbar span:nth-child(2),.kanta-statusbar span:nth-child(3){display:none}.kanta-shell-content{overflow:auto}.kanta-workspace{display:flex;flex-direction:column;min-height:1000px}.kanta-side-column{min-height:480px}}
+
+/* Performance-console layout inspired by the supplied reference */
+.kanta-deck{border-color:#3a414b!important;border-radius:5px!important;background:#202329!important;box-shadow:0 5px 18px #0007}
+.kanta-deck>header{min-height:48px;background:#292d33;border-bottom-color:#454b54!important;padding:7px 10px!important}
+.kanta-deck>header h3{font-size:15px!important;letter-spacing:.02em}
+.kanta-deck .aspect-video{aspect-ratio:16/5!important;max-height:112px;border-bottom:1px solid #444}
+.kanta-deck .space-y-2{padding:9px!important;gap:7px!important}
+.kanta-deck form input{height:30px!important}
+.kanta-deck button{border-radius:3px!important}
+.kanta-deck .grid.grid-cols-4 button{min-height:38px;border-width:1px;background:#11151a!important;border-color:#48515d!important;font-weight:800;letter-spacing:.04em}
+.kanta-deck .grid.grid-cols-4 button:nth-child(4n+1){border-color:#3997d0!important}
+.kanta-deck .grid.grid-cols-4 button:nth-child(4n+2){border-color:#26a77b!important}
+.kanta-deck .grid.grid-cols-4 button:nth-child(4n+3){border-color:#9c4ab4!important}
+.kanta-deck .grid.grid-cols-4 button:nth-child(4n){border-color:#c18a32!important}
+.kanta-deck .grid.grid-cols-4 button span{font-weight:500;color:#9da6b1}
+.kanta-deck input[type=range]{accent-color:#38a9df!important}
+.kanta-deck .bg-red-700{background:#238a52!important}
+.kanta-deck .bg-cyan-700{background:#1683a2!important}
+.kanta-deck .text-red-300{color:#56b6ed!important}
+.kanta-deck .text-cyan-300{color:#5bd0e1!important}
+.kanta-deck .rounded.border.border-slate-700{border-radius:3px!important}
+.kanta-shell .kanta-main-column,.kanta-shell .kanta-side-column{min-height:0}
+.kanta-shell .kanta-main-column{overflow:auto}
+.kanta-shell .kanta-side-column{overflow:auto}
+.kanta-shell .kanta-browser-content,.kanta-shell .kanta-queue-content{border-radius:0 0 5px 5px!important}
+@media(min-width:1500px){.kanta-deck .aspect-video{max-height:130px}.kanta-deck .space-y-2{padding:11px!important}}
+@media(max-width:850px){.kanta-workspace{display:flex;flex-direction:column;min-height:1000px}.kanta-deck .aspect-video{aspect-ratio:16/7!important;max-height:none}}
