@@ -93,3 +93,48 @@ button,input,select,textarea{font:inherit}
 .kanta-shell .kanta-browser-content,.kanta-shell .kanta-queue-content{border-radius:0 0 5px 5px!important}
 @media(min-width:1500px){.kanta-deck .aspect-video{max-height:130px}.kanta-deck .space-y-2{padding:11px!important}}
 @media(max-width:850px){.kanta-workspace{display:flex;flex-direction:column;min-height:1000px}.kanta-deck .aspect-video{aspect-ratio:16/7!important;max-height:none}}
+
+/* Reference-matched performance console: paired decks, shared mixer row */
+.kanta-shell-content{padding:0!important}
+.kanta-performance-deck-grid{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"deck-a deck-b" "mixer mixer";
+ align-items:stretch!important;
+ gap:3px!important;
+}
+.kanta-performance-deck-grid>.kanta-deck:first-child{grid-area:deck-a}
+.kanta-performance-deck-grid>.kanta-deck:last-child{grid-area:deck-b}
+.kanta-performance-deck-grid>.kanta-central-mixer{
+ grid-area:mixer;display:grid!important;
+ grid-template-columns: minmax(180px,1fr) minmax(180px,1fr) minmax(220px,1.2fr) minmax(180px,1fr);
+ align-items:center;gap:12px!important;
+ border-radius:0!important;padding:8px 12px!important;
+ background:#303136!important;border-color:#494a50!important;
+}
+.kanta-deck{border-radius:0!important;background:#222327!important;box-shadow:none!important}
+.kanta-deck>header{height:42px;min-height:42px!important;padding:5px 10px!important;background:#292a2f!important}
+.kanta-deck>header h3{font-size:14px!important}
+.kanta-deck .aspect-video{aspect-ratio:16/3.6!important;max-height:82px!important;border-bottom:1px solid #444}
+.kanta-deck .space-y-2{padding:7px 9px!important;gap:5px!important}
+.kanta-deck .min-h-9{min-height:30px!important}
+.kanta-deck form input{height:27px!important;padding-top:4px!important;padding-bottom:4px!important}
+.kanta-deck .grid.grid-cols-4 button{min-height:32px!important;padding:3px!important;font-size:9px!important}
+.kanta-deck .grid.grid-cols-4 button span{font-size:9px!important}
+.kanta-deck .flex.items-center.gap-1\.5{min-height:30px}
+.kanta-performance-deck-grid .kanta-central-mixer>div:first-child{display:none}
+.kanta-performance-deck-grid .kanta-central-mixer .rounded.border.border-slate-800.bg-slate-950{padding:6px!important}
+.kanta-performance-deck-grid .kanta-central-mixer button{min-height:28px;border-radius:3px!important;font-size:9px!important}
+.kanta-performance-deck-grid .kanta-central-mixer .grid.grid-cols-2{gap:4px!important}
+.kanta-performance-deck-grid .kanta-central-mixer .grid.grid-cols-2>div{padding:5px!important}
+.kanta-performance-deck-grid .kanta-central-mixer .space-y-1{display:flex;align-items:center;gap:6px}
+.kanta-performance-deck-grid .kanta-central-mixer .space-y-1>div:first-child,
+.kanta-performance-deck-grid .kanta-central-mixer .space-y-1>div:last-child{display:none}
+.kanta-performance-deck-grid .kanta-central-mixer .space-y-1 button{flex:1}
+.kanta-performance-deck-grid .kanta-central-mixer>button{margin:0}
+.kanta-performance-deck-grid .kanta-central-mixer>div:last-child{display:none}
+@media(max-width:900px){
+ .kanta-performance-deck-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"deck-a" "deck-b" "mixer"}
+ .kanta-performance-deck-grid>.kanta-central-mixer{grid-template-columns:1fr 1fr}
+ .kanta-deck .aspect-video{aspect-ratio:16/7!important;max-height:none!important}
+}
