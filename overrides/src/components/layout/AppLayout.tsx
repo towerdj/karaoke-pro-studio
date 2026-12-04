@@ -1,6 +1,6 @@
 import { ReactNode, useMemo } from "react";
 import { platform } from "@tauri-apps/plugin-os";
-import { AudioWaveform, Headphones, Radio, Wifi } from "lucide-react";
+import { AudioWaveform, SlidersHorizontal, Video, Settings2 } from "lucide-react";
 
 interface AppLayoutProps { children: ReactNode; }
 
