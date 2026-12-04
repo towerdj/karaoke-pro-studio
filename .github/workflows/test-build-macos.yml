@@ -106,7 +106,18 @@ jobs:
 
       - name: Disable unavailable developer certificate for test build
         run: |
-          node -e "const fs=require('fs'); const p='src-tauri/tauri.conf.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c.bundle.macOS.signingIdentity=null; fs.writeFileSync(p, JSON.stringify(c,null,2)+'\\n');"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("src-tauri/tauri.conf.json")
+          raw = path.read_text().rstrip()
+          # Normalize any literal escaped newline accidentally appended by an earlier build step.
+          while raw.endswith(r"\\n"):
+              raw = raw[:-2].rstrip()
+          config = json.loads(raw)
+          config.setdefault("bundle", {}).setdefault("macOS", {})["signingIdentity"] = None
+          path.write_text(json.dumps(config, indent=2) + "\\n")
+          PY
 
       - name: Build unsigned macOS DMG
         run: npm run tauri -- build --target "${{ matrix.target }}" --bundles dmg
