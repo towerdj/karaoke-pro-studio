@@ -18,19 +18,19 @@ export function AppLayout({ children }: AppLayoutProps) {
           </div>
         </div>
         <div className="kanta-topbar-center">
-          <span className="kanta-live-dot" /><span>ENGINE READY</span><span className="kanta-topbar-divider" />
-          <span className="kanta-topbar-mode"><Radio size={13} /> DUAL DECK WORKSPACE</span>
+          <span className="kanta-live-dot" /><span>PERFORMANCE</span><span className="kanta-topbar-divider" />
+          <span className="kanta-topbar-mode"><SlidersHorizontal size={13} /> DUAL DECK MODE</span>
         </div>
         <div className="kanta-topbar-right">
-          <div className="kanta-status-chip"><Wifi size={13} /> ONLINE</div>
-          <div className="kanta-status-chip"><Headphones size={13} /> AUDIO</div>
+          <div className="kanta-status-chip"><Video size={13} /> VIDEO</div>
+          <div className="kanta-status-chip"><Settings2 size={13} /> STUDIO</div>
           <span className="kanta-version-tag">0.11.0</span>
         </div>
       </header>
       <main data-tauri-drag-region className="kanta-shell-content flex-1 min-h-0">{children}</main>
       <footer className="kanta-statusbar shrink-0">
-        <span><i className="kanta-status-indicator" /> SYSTEM OPERATIONAL</span>
-        <span>YOUTUBE ENGINE <b>READY</b></span><span>DUAL VIDEO <b>ENABLED</b></span>
+        <span><i className="kanta-status-indicator" /> KANTA PRO STUDIO</span>
+        <span>PERFORMANCE MODE <b>DUAL DECK</b></span><span>VIDEO SOURCE <b>YOUTUBE / URL</b></span>
         <span className="kanta-statusbar-version">KANTA PRO STUDIO · BUILD 0.11.0</span>
       </footer>
     </div>
