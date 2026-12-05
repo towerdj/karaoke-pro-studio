@@ -50,6 +50,9 @@ jobs:
             cp -R "$GITHUB_WORKSPACE/overrides/." "$GITHUB_WORKSPACE/"
           fi
 
+      - name: Apply unified single-screen workspace
+        run: python3 overrides/scripts/apply-single-screen.py
+
       - name: Set application version to 0.11.0
         shell: bash
         run: |
