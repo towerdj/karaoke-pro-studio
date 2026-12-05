@@ -138,3 +138,47 @@ button,input,select,textarea{font:inherit}
  .kanta-performance-deck-grid>.kanta-central-mixer{grid-template-columns:1fr 1fr}
  .kanta-deck .aspect-video{aspect-ratio:16/7!important;max-height:none!important}
 }
+
+
+/* Kanta Pro Studio — single-screen performance console */
+.kanta-shell-content{padding:7px!important;overflow:hidden!important}
+.kanta-one-screen{height:100%;min-height:0;display:grid;grid-template-rows:minmax(260px,43%) minmax(145px,22%) minmax(190px,1fr);gap:6px;color:#e5e7eb;overflow:hidden}
+.kanta-one-decks,.kanta-one-output,.kanta-one-browser{min-height:0;overflow:hidden;border:1px solid #42454c;background:#202226}
+.kanta-one-decks>.flex{height:100%!important;gap:4px!important;overflow:hidden!important}
+.kanta-one-decks nav{display:none!important}
+.kanta-one-decks .min-h-0.flex-1{height:100%;min-height:0}
+.kanta-one-decks .kanta-performance-deck-grid{height:100%;grid-template-rows:minmax(0,1fr) auto!important;overflow:hidden}
+.kanta-one-decks .kanta-deck{min-height:0;overflow:hidden}
+.kanta-one-decks .kanta-central-mixer{min-height:58px;grid-template-columns:1fr 1fr 1fr!important}
+.kanta-one-decks .kanta-central-mixer>div:first-child,.kanta-one-decks .kanta-central-mixer>div:last-child{display:none!important}
+.kanta-one-decks .kanta-central-mixer>button{display:none!important}
+.kanta-one-decks .kanta-deck .aspect-video{aspect-ratio:16/3.2!important;max-height:68px!important}
+.kanta-one-decks .kanta-deck .space-y-2{padding:5px 8px!important;gap:4px!important}
+.kanta-one-decks .kanta-deck .grid.grid-cols-4 button{min-height:27px!important}
+.kanta-one-decks .kanta-deck .min-h-9{min-height:24px!important}
+.kanta-one-output{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr) minmax(220px,1fr);align-items:stretch;background:#292a2f}
+.kanta-output-heading{display:flex;flex-direction:column;justify-content:center;gap:7px;padding:12px;border-right:1px solid #45474d}
+.kanta-section-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;color:#aeb3bc}
+.kanta-output-source{font-size:11px;color:#62c5e8;font-weight:700}
+.kanta-output-player{min-width:0;min-height:0;background:#08090b;position:relative;overflow:hidden}
+.kanta-output-player>div{height:100%!important;min-height:0!important}
+.kanta-output-player video,.kanta-output-player iframe{width:100%;height:100%;object-fit:contain}
+.kanta-empty-output{height:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;color:#7e8792;font-size:12px;text-align:center}
+.kanta-output-controls{display:flex;align-items:center;padding:8px;border-left:1px solid #45474d;overflow:hidden}
+.kanta-output-controls>*{width:100%}
+.kanta-output-controls button{font-size:10px!important;padding:6px!important}
+.kanta-one-browser{display:grid;grid-template-columns:minmax(220px,26%) minmax(0,1fr);background:#191a1d}
+.kanta-browser-sidebar{display:flex;flex-direction:column;gap:7px;padding:8px;border-right:1px solid #41434a;min-height:0;overflow:auto}
+.kanta-browser-title{font-size:11px;font-weight:800;letter-spacing:.12em;color:#c5c8ce;padding:3px 2px}
+.kanta-browser-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.kanta-browser-tabs button{padding:6px 3px;background:#292b30;color:#9299a3;font-size:9px;font-weight:800;border:1px solid #41444b}
+.kanta-browser-tabs button.active{background:#4b3b91;color:#fff;border-color:#7660d7}
+.kanta-browser-sidebar input{min-width:0!important;font-size:11px!important}
+.kanta-browser-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,28%);min-height:0;overflow:hidden}
+.kanta-browser-pane{min-width:0;min-height:0;overflow:auto;padding:7px}
+.kanta-browser-queue{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border-left:1px solid #41434a;padding:7px}
+.kanta-browser-queue .kanta-queue-content{min-height:0;overflow:auto;flex:1;padding:4px!important;background:#191a1d!important;border:0!important}
+.kanta-one-browser .kanta-browser-pane table{font-size:11px}
+.kanta-one-browser .kanta-browser-pane button{border-radius:2px}
+@media(max-width:1050px){.kanta-one-screen{grid-template-rows:minmax(310px,46%) minmax(130px,20%) minmax(190px,1fr)}.kanta-one-output{grid-template-columns:130px minmax(0,1fr) 170px}.kanta-one-browser{grid-template-columns:190px minmax(0,1fr)}.kanta-browser-main{grid-template-columns:minmax(0,1fr) 190px}}
+@media(max-width:760px){.kanta-one-screen{height:auto;min-height:1200px;overflow:visible;display:flex;flex-direction:column}.kanta-one-decks{min-height:600px}.kanta-one-output{min-height:210px;grid-template-columns:1fr 2fr}.kanta-output-controls{display:none}.kanta-one-browser{min-height:440px;grid-template-columns:1fr}.kanta-browser-sidebar{border-right:0;border-bottom:1px solid #41434a}.kanta-browser-main{min-height:280px;grid-template-columns:minmax(0,1fr)}.kanta-browser-queue{display:none}}
