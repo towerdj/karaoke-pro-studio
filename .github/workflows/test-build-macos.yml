@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - performance-video-console
   workflow_dispatch:
 
 permissions:
@@ -45,6 +46,12 @@ jobs:
             exit 1
           fi
           cp -R "$PROJECT_DIR/." "$GITHUB_WORKSPACE/"
+
+      - name: Apply Performance Video console UI
+        run: |
+          set -euo pipefail
+          cp -R "$GITHUB_WORKSPACE/overrides/src/." "$GITHUB_WORKSPACE/src/"
+          python3 "$GITHUB_WORKSPACE/overrides/apply-performance-console.py"
 
       - name: Fix TypeScript issues in mixer
         run: |
