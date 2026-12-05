@@ -58,5 +58,9 @@ replacement = """      <main className="kanta-one-screen" aria-label="Kanta Pro 
         </section>
       </main>"""
 source = source[:start] + replacement + source[end + len('      </div>'):]
+# Remove declarations made obsolete by the single-screen navigation.
+source = source.replace(", ActiveSingerSelector", "")
+source = source.replace("ActiveSingerSelector, ", "")
+source = source.replace('function getTabClassName(isActive: boolean): string {\n  const base = "kanta-tab flex-1 py-2 px-4 font-semibold transition-colors";\n  const active = "kanta-tab-active";\n  const inactive = "kanta-tab-inactive";\n  return `${base} ${isActive ? active : inactive}`;\n}\n\n', "")
 path.write_text(source, encoding="utf-8")
 print("Applied single-screen performance workspace")
